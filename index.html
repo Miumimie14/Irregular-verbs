@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verbes irréguliers</title>
+<meta name="theme-color" content="#7c5cc4">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--p:#7a5bb8;--b:#4f6df0;--ink:#3b2d5c;--mut:#8b7fa6;--ok:#2e9e6b;--ko:#d6455d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='210'%3E%3Cg fill='%23ffffff' fill-opacity='.55'%3E%3Cellipse cx='38' cy='22' rx='7' ry='20'/%3E%3Cellipse cx='58' cy='22' rx='7' ry='20'/%3E%3Ccircle cx='48' cy='52' r='20'/%3E%3Cellipse cx='48' cy='88' rx='22' ry='24'/%3E%3C/g%3E%3Cg fill='%238a70b8' fill-opacity='.4'%3E%3Cellipse cx='148' cy='122' rx='7' ry='20'/%3E%3Cellipse cx='168' cy='122' rx='7' ry='20'/%3E%3Ccircle cx='158' cy='152' r='20'/%3E%3Cellipse cx='158' cy='188' rx='22' ry='24'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#f6effc,#c8b6ee) fixed}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+header{text-align:center;margin-bottom:14px}
+h1{font-family:Georgia,"Times New Roman",serif;color:var(--p);font-size:2.1rem;margin:0}
+.sub{font-style:italic;color:var(--mut);margin-top:4px}
+.tabs{display:flex;background:#fff;border-radius:30px;padding:5px;box-shadow:0 2px 8px #7a5bb822;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;padding:12px;border-radius:25px;font-size:1rem;font-weight:600;color:var(--mut);cursor:pointer}
+.tabs button.on{background:#e6eafc;color:var(--b)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.box{background:#fff;border-radius:14px;box-shadow:0 2px 8px #7a5bb822;text-align:center;padding:14px 6px;border:1.5px solid transparent;font:inherit;color:inherit}
+.stat b{display:block;font-family:Georgia,serif;font-size:2rem}
+.stat span{font-size:.85rem;color:var(--mut)}
+.mode{cursor:pointer;font-weight:600;font-size:.95rem;color:var(--mut)}
+.mode i{display:block;font-style:normal;font-size:1.5rem;margin-bottom:4px}
+.mode.on{background:#e6eafc;border-color:var(--b);color:var(--b)}
+.big{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:1.15rem;font-weight:700;color:#fff;background:linear-gradient(90deg,#7a5bc4,#4f6df0);cursor:pointer;margin-bottom:10px}
+.big.alt{background:#fff;color:var(--p);border:2px solid var(--p)}
+.cat{display:block;width:100%;cursor:pointer;margin-top:4px;padding:22px 16px}
+.cat .ic{font-size:2.2rem}
+.cat h3{font-family:Georgia,serif;margin:6px 0 2px;font-size:1.25rem}
+.cat small{color:var(--mut)}
+.bar{height:7px;background:#e4dcf3;border-radius:5px;margin-top:12px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#7a5bc4,#4f6df0);border-radius:5px;transition:width .3s}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.top button{border:0;background:#fff;border-radius:20px;padding:9px 14px;font-weight:600;color:var(--p);cursor:pointer;box-shadow:0 2px 6px #7a5bb822}
+.top .bar{flex:1;margin:0}
+.top span{font-size:.9rem;color:var(--mut);min-width:48px;text-align:right}
+.card{background:#fff;border-radius:20px;box-shadow:0 4px 16px #7a5bb830;padding:30px 18px;text-align:center;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.card h2{font-family:Georgia,serif;font-size:2.6rem;margin:0;color:var(--p)}
+.card p{margin:0;color:var(--mut);font-size:.9rem}
+.fr{font-size:1.4rem;font-weight:700}
+.forms{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font-family:Georgia,serif;font-size:1.5rem}
+.forms span{background:#efe9fb;border-radius:10px;padding:4px 12px}
+.forms i{color:var(--mut);font-style:normal}
+.def{font-style:italic;color:var(--mut);max-width:420px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{border:2px solid transparent;border-radius:14px;padding:15px 8px;font-size:1.1rem;font-weight:700;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 2px 8px #7a5bb822}
+.btn.ok{background:#dff5ea;border-color:var(--ok);color:var(--ok)}
+.btn.ko{background:#fde4e8;border-color:var(--ko);color:var(--ko)}
+.btn.know{background:#dff5ea;color:var(--ok)}.btn.again{background:#fde4e8;color:var(--ko)}
+.q{margin-top:14px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px #7a5bb822}
+.q h4{margin:0 0 8px;color:var(--mut);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.q .row2{margin-top:0}
+.verb{font-family:Georgia,serif;font-size:2.4rem;color:var(--p);margin:0}
+.msg{text-align:center;margin-top:12px;font-weight:600}
+.assoc{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px}
+.assoc h4{margin:0 0 6px;text-align:center;font-size:.8rem;color:var(--mut);text-transform:uppercase}
+.col{display:flex;flex-direction:column;gap:8px}
+.t{border:2px solid transparent;background:#fff;border-radius:12px;padding:12px 6px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 6px #7a5bb822;color:var(--ink);min-height:54px}
+.t small{display:block;font-weight:400;color:var(--mut);font-size:.75rem}
+.t.sel{border-color:var(--b);background:#e6eafc}
+.t.done{background:#dff5ea;color:var(--ok);border-color:var(--ok);opacity:.7;cursor:default}
+.t.bad{background:#fde4e8;border-color:var(--ko);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.list{background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 2px 8px #7a5bb822;margin-top:12px}
+.li{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 22px;gap:6px;padding:7px 0;border-bottom:1px solid #eee8f8;font-size:.9rem;align-items:center}
+.li:last-child{border:0}.li b{font-family:Georgia,serif}.li em{color:var(--mut);font-style:normal}
+.hd{color:var(--mut);font-size:.75rem;text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;font-size:.9rem;z-index:9}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🐰 Verbes irréguliers</h1>
+    <div class="sub">Louise</div>
+  </header>
+
+  <div id="home">
+    <div class="tabs"><button id="tR" data-a="tab" data-t="R" class="on">📖 Réviser</button><button id="tG" data-a="tab" data-t="G">▦ Gérer</button></div>
+    <div id="pR">
+      <div class="grid3" id="stats"></div>
+      <div class="grid3" id="modes"></div>
+      <button class="big" data-a="start" data-s="all">Tout réviser</button>
+      <button class="big alt" data-a="start" data-s="review">Revoir ce qui n'est pas maîtrisé</button>
+      <button class="box cat" data-a="start" data-s="all" id="cat"></button>
+    </div>
+    <div id="pG" hidden>
+      <button class="big alt" data-a="reset">↺ Tout recommencer (effacer ma progression)</button>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+
+  <div id="session" hidden></div>
+</div>
+
+<script>
+// FR | V1 | V2 (plusieurs formes séparées par /) | V3 | définition
+const RAW=[
+["se produire","arise","arose","arisen","to begin to exist or become noticeable"],
+["se réveiller","awake","awoke","awoken","to stop sleeping"],
+["supporter","bear","bore","borne/born","to carry; to endure; to give birth to"],
+["battre","beat","beat","beaten","to hit repeatedly; to defeat someone"],
+["devenir","become","became","become","to start to be something"],
+["commencer","begin","began","begun","to start"],
+["courber","bend","bent","bent","to curve; to move into a curved shape"],
+["parier","bet","bet","bet","to risk money on the result of something"],
+["lier","bind","bound","bound","to tie together tightly"],
+["mordre","bite","bit","bitten","to cut something with your teeth"],
+["saigner","bleed","bled","bled","to lose blood"],
+["souffler","blow","blew","blown","to send out air; to move (wind)"],
+["casser","break","broke","broken","to separate into pieces; to damage"],
+["élever","breed","bred","bred","to raise animals; to produce young"],
+["apporter","bring","brought","brought","to take something with you to a place"],
+["construire","build","built","built","to make something by putting parts together"],
+["brûler","burn","burned/burnt","burned/burnt","to damage or destroy with fire"],
+["éclater","burst","burst","burst","to break open suddenly"],
+["acheter","buy","bought","bought","to get something by paying money"],
+["jeter","cast","cast","cast","to throw; to choose actors for a role"],
+["attraper","catch","caught","caught","to take hold of something that is moving"],
+["choisir","choose","chose","chosen","to pick one thing among others"],
+["s'agripper","cling","clung","clung","to hold on tightly"],
+["venir","come","came","come","to move towards the speaker"],
+["coûter","cost","cost","cost","to have a price of"],
+["ramper","creep","crept","crept","to move slowly and quietly, close to the ground"],
+["couper","cut","cut","cut","to divide or remove with a knife or scissors"],
+["gérer","deal","dealt","dealt","to handle a problem; to give out cards"],
+["creuser","dig","dug","dug","to make a hole in the ground"],
+["faire","do","did","done","to perform an action"],
+["dessiner","draw","drew","drawn","to make a picture with a pencil"],
+["rêver","dream","dreamt/dreamed","dreamt/dreamed","to see images while sleeping; to imagine"],
+["boire","drink","drank","drunk","to take liquid into your mouth"],
+["conduire","drive","drove","driven","to control a vehicle"],
+["manger","eat","ate","eaten","to put food in your mouth and swallow it"],
+["tomber","fall","fell","fallen","to go down suddenly to a lower place"],
+["nourrir","feed","fed","fed","to give food to a person or an animal"],
+["sentir, ressentir","feel","felt","felt","to experience an emotion or a physical sensation"],
+["se battre","fight","fought","fought","to use force against someone"],
+["trouver","find","found","found","to discover something you were looking for"],
+["s'échapper","flee","fled","fled","to run away from danger"],
+["jeter","fling","flung","flung","to throw something violently"],
+["voler","fly","flew","flown","to move through the air"],
+["interdire","forbid","forbade","forbidden","to say that something is not allowed"],
+["prévoir","foresee","foresaw","foreseen","to know in advance that something will happen"],
+["prédire","foretell","foretold","foretold","to say what will happen in the future"],
+["oublier","forget","forgot","forgotten","to fail to remember"],
+["geler","freeze","froze","frozen","to turn into ice; to become very cold"],
+["obtenir","get","got","got/gotten","to obtain or receive"]
+];
+const D=RAW.map(r=>({fr:r[0],v1:r[1],a2:r[2].split('/'),a3:r[3].split('/'),def:r[4]}));
+
+const $=s=>document.querySelector(s);
+const KEY='verbes-irreguliers-louise-v1';
+let st={m:{},mode:'flash'};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.m)st=Object.assign(st,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const setM=(i,ok)=>{if(ok)st.m[D[i].v1]=1;else delete st.m[D[i].v1];save()};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const reg=v=>/e$/.test(v)?v+'d':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ied':v+'ed';
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)};
+
+let S=null;
+
+/* ---------- Accueil ---------- */
+function home(){
+  const n=D.length,m=D.filter(d=>st.m[d.v1]).length;
+  $('#stats').innerHTML=`<div class="box stat"><b style="color:#7a5bb8">${n}</b><span>Total</span></div><div class="box stat"><b style="color:#2e9e6b">${m}</b><span>Maîtrisés</span></div><div class="box stat"><b style="color:#c07a2c">${n-m}</b><span>À revoir</span></div>`;
+  const M=[['flash','🃏','Flashcards'],['qcm','🎯','QCM'],['assoc','🔗','Associer']];
+  $('#modes').innerHTML=M.map(x=>`<button class="box mode ${st.mode===x[0]?'on':''}" data-a="mode" data-m="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
+  $('#cat').innerHTML=`<div class="ic">📘</div><h3>Irregular verbs</h3><small>${n} cartes · ${m} maîtrisées</small><div class="bar"><i style="width:${m/n*100}%"></i></div>`;
+  $('#list').innerHTML=`<div class="li hd"><span>Français</span><span>V1</span><span>V2</span><span>V3</span><span></span></div>`+D.map(d=>`<div class="li"><em>${d.fr}</em><b>${d.v1}</b><span>${d.a2.join(' / ')}</span><span>${d.a3.join(' / ')}</span><span>${st.m[d.v1]?'✅':''}</span></div>`).join('');
+}
+
+/* ---------- Session ---------- */
+function start(scope){
+  let idx=D.map((_,i)=>i);
+  if(scope==='review')idx=idx.filter(i=>!st.m[D[i].v1]);
+  if(!idx.length){toast('Tout est maîtrisé 🎉');return}
+  S={mode:st.mode,queue:shuffle(idx),pos:0,ok:0,f:false,cur:null};
+  $('#home').hidden=true;$('#session').hidden=false;view();
+}
+function head(){
+  const t=S.queue.length;
+  return `<div class="top"><button data-a="back">← Retour</button><div class="bar"><i style="width:${Math.min(S.pos,t)/t*100}%"></i></div><span>${Math.min(S.pos+1,t)}/${t}</span></div>`;
+}
+function view(){
+  const el=$('#session');
+  if(S.pos>=S.queue.length){
+    el.innerHTML=`<div class="card"><h2>Terminé 🎉</h2><p style="font-size:1.1rem;color:#3b2d5c">${S.ok} verbe${S.ok>1?'s':''} maîtrisé${S.ok>1?'s':''} sur ${S.queue.length}</p></div><button class="big" style="margin-top:14px" data-a="back">Retour à l'accueil</button>`;
+    return;
+  }
+  el.innerHTML=head()+(S.mode==='flash'?vFlash():S.mode==='qcm'?vQcm():vAssoc());
+}
+
+/* Flashcards */
+function vFlash(){
+  const d=D[S.queue[S.pos]];
+  if(!S.f)return `<div class="card" data-a="flip" style="cursor:pointer"><h2>${d.v1}</h2><p>Touche la carte pour la retourner</p></div>`;
+  return `<div class="card" data-a="flip" style="cursor:pointer"><div class="fr">${d.fr}</div><div class="forms"><span>${d.v1}</span><i>→</i><span>${d.a2.join(' / ')}</span><i>→</i><span>${d.a3.join(' / ')}</span></div><div class="def">${d.def}</div></div>
+  <div class="row2"><button class="btn again" data-a="know" data-k="0">À revoir</button><button class="btn know" data-a="know" data-k="1">Je sais</button></div>`;
+}
+
+/* QCM : deux réponses (V2 et V3), deux choix chacune */
+function row(acc,cands){
+  const c=[...new Set(cands)].filter(x=>!acc.includes(x));
+  return shuffle([{t:pick(acc),ok:true},{t:c.length?pick(c):reg(acc[0]),ok:false}]);
+}
+function vQcm(){
+  const i=S.queue[S.pos],d=D[i];
+  if(!S.cur||S.cur.i!==i)S.cur={i,r2:row(d.a2,[reg(d.v1),d.v1,...d.a3]),r3:row(d.a3,[reg(d.v1),d.v1,...d.a2]),a2:null,a3:null};
+  const c=S.cur,done=c.a2!==null&&c.a3!==null;
+  const rr=(r,a,k)=>`<div class="row2">`+r.map((o,j)=>{let cl='';if(a!==null){if(o.ok)cl='ok';else if(a===j)cl='ko'}return `<button class="btn ${cl}" ${a===null?`data-a="ans" data-r="${k}" data-j="${j}"`:'disabled'}>${o.t}</button>`}).join('')+`</div>`;
+  let msg='';
+  if(done){const good=c.r2[c.a2].ok&&c.r3[c.a3].ok;msg=`<div class="msg" style="color:${good?'#2e9e6b':'#d6455d'}">${good?'Bravo ! ✅':`À retenir : ${d.v1} – ${d.a2.join('/')} – ${d.a3.join('/')}`}</div><button class="big" style="margin-top:12px" data-a="next">Suivant</button>`}
+  return `<div class="card" style="min-height:150px"><p class="verb">${d.v1}</p><div class="fr" style="font-size:1.1rem;color:#8b7fa6">${d.fr}</div></div>
+  <div class="q"><h4>Prétérit (V2)</h4>${rr(c.r2,c.a2,2)}</div>
+  <div class="q"><h4>Participe passé (V3)</h4>${rr(c.r3,c.a3,3)}</div>${msg}`;
+}
+
+/* Associer : 5 verbes par manche, relier V1 → V2 et V1 → V3 */
+function vAssoc(){
+  if(!S.cur){
+    const ids=S.queue.slice(S.pos,S.pos+5);
+    S.cur={vs:ids.map(i=>({i,s2:false,s3:false,err:false,fin:false})),c2:shuffle(ids.map(i=>({t:D[i].a2[0],u:false}))),c3:shuffle(ids.map(i=>({t:D[i].a3[0],u:false}))),sel:null,bad:null};
+  }
+  const c=S.cur,all=c.vs.every(v=>v.fin);
+  const left=c.vs.map((v,k)=>`<button class="t ${v.fin?'done':c.sel===k?'sel':''}" ${v.fin?'disabled':`data-a="sel" data-k="${k}"`}>${D[v.i].v1}<small>${D[v.i].fr}</small></button>`).join('');
+  const col=(arr,n)=>arr.map((t,k)=>`<button class="t ${t.u?'done':(c.bad&&c.bad[0]===n&&c.bad[1]===k)?'bad':''}" ${t.u?'disabled':`data-a="tile" data-n="${n}" data-k="${k}"`}>${t.t}</button>`).join('');
+  return `<p class="msg" style="margin:0 0 10px;color:#8b7fa6;font-weight:500">Touche un verbe, puis son prétérit (V2) et son participe passé (V3).</p>
+  <div class="assoc"><div class="col"><h4>V1</h4>${left}</div><div class="col"><h4>V2</h4>${col(c.c2,2)}</div><div class="col"><h4>V3</h4>${col(c.c3,3)}</div></div>
+  ${all?`<button class="big" style="margin-top:14px" data-a="nextR">Manche suivante</button>`:''}`;
+}
+
+/* ---------- Actions ---------- */
+const A={
+  tab(e){const g=e.t==='G';$('#pR').hidden=g;$('#pG').hidden=!g;$('#tR').classList.toggle('on',!g);$('#tG').classList.toggle('on',g)},
+  mode(e){st.mode=e.m;save();home()},
+  start(e){start(e.s)},
+  back(){S=null;$('#session').hidden=true;$('#home').hidden=false;home()},
+  reset(){if(confirm('Effacer toute ta progression et recommencer à zéro ?')){st.m={};save();home();toast('Progression remise à zéro')}},
+  flip(){S.f=!S.f;view()},
+  know(e){const ok=e.k==='1';setM(S.queue[S.pos],ok);if(ok)S.ok++;S.pos++;S.f=false;view()},
+  ans(e){const c=S.cur,j=+e.j;if(e.r==='2')c.a2=j;else c.a3=j;
+    if(c.a2!==null&&c.a3!==null){const ok=c.r2[c.a2].ok&&c.r3[c.a3].ok;setM(c.i,ok);if(ok)S.ok++}
+    view()},
+  next(){S.pos++;S.cur=null;view()},
+  sel(e){S.cur.sel=+e.k;S.cur.bad=null;view()},
+  tile(e){
+    const c=S.cur,n=+e.n,k=+e.k;
+    if(c.sel===null){toast("Choisis d'abord un verbe");return}
+    const v=c.vs[c.sel],d=D[v.i],arr=n===2?c.c2:c.c3,acc=n===2?d.a2:d.a3;
+    if((n===2&&v.s2)||(n===3&&v.s3))return;
+    if(acc.includes(arr[k].t)){
+      arr[k].u=true;if(n===2)v.s2=true;else v.s3=true;
+      if(v.s2&&v.s3){v.fin=true;setM(v.i,!v.err);if(!v.err)S.ok++;c.sel=null}
+      c.bad=null;view();
+    }else{
+      v.err=true;setM(v.i,false);c.bad=[n,k];view();
+      setTimeout(()=>{if(S&&S.cur===c){c.bad=null;view()}},500);
+    }
+  },
+  nextR(){S.pos+=S.cur.vs.length;S.cur=null;view()}
+};
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-a]');if(t&&!t.disabled&&A[t.dataset.a])A[t.dataset.a](t.dataset)});
+home();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
